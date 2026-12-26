@@ -1,0 +1,39 @@
+---
+title: "Demo Walkthrough"
+---
+
+This page shows what you see in the lab, stop by stop.
+
+## Stop 1: Learn
+
+![The Learn page](images/learn.png){fig-alt="Learn page with three cards: What Breaks, What's Still Fine and Why Now"}
+
+The lab opens with three cards: **What Breaks**, **What's Still Fine** and **Why Now**. Below them is a "harvest now, decrypt later" strip and a timeline of public guidance. A **Show me the technical version** toggle reveals the deeper detail, such as Shor's and Grover's algorithms and the NIST standards.
+
+## Stop 2: Industries
+
+![The Industries page](images/industries.png){fig-alt="Industries page with eight industry tiles"}
+
+You pick the industry closest to yours and see which data lives a long time, where the cryptography hides, and which regulations apply. The industry stories are hypothetical examples.
+
+## Stop 3: Readiness Check
+
+![Readiness Check results](images/readiness.png){fig-alt="Readiness results with an overall score, urgency level and radar chart"}
+
+You answer 11 questions, one at a time, across four dimensions: Visibility, Ownership, Agility and Roadmap. Question 10 has a text box for where you could start small. The scorecard then shows a score for each dimension, an overall readiness score, a maturity level (Unaware, Aware, Preparing or Agile) and an urgency level. Urgency depends on how long your data must stay secret (Question 3) and the industry you picked.
+
+## Stop 4: Crypto Inventory
+
+![The Crypto Inventory page](images/inventory.png){fig-alt="Crypto Inventory page with risk counts and a table of findings"}
+
+This page shows what a Cryptography Bill of Materials (CBOM) looks like. It lists the 14 findings from the sample payments app, with risk tiles, filters and expandable rows that show the reason, the replacement and the matched line of code. Below the table is a 4-phase migration plan.
+
+## Stop 5: Your Next Step
+
+![The readiness report](images/report.png){fig-alt="Readiness report with scores, a radar chart and recommended actions"}
+
+The last page is a one-page report with your scores, a radar chart, your top 3 recommended actions and a **Plan Your First Step** section. You can save it with the **Download as PDF / Print** button.
+
+::: {.callout-note}
+The scanner is a small teaching tool with 14 rules. It shows how a cryptography inventory works, and it isn't a replacement for an enterprise scanner.
+:::

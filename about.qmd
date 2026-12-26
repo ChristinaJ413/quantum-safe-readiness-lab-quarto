@@ -1,0 +1,17 @@
+---
+title: "About & Next Steps"
+---
+
+## About
+
+I built the Quantum Safe Readiness Lab during my Customer Success Engineering co-op at IBM (Fall 2026). This is my portfolio version. It is not an official IBM product, and it contains no client data: the sample app is a made-up company, Acme Payments, and the industry stories are hypothetical.
+
+## Next steps / ideas
+
+- **Expand the scanner.** Add more detection rules and languages beyond the current 14 rules.
+- **Scan real code.** Try the scanner on open-source projects to see how it does outside the Acme Payments sample.
+- **Track progress over time.** Compare two scans to show what a team has fixed.
+
+## Contact
+
+Christina Joseph · [GitHub](https://github.com/ChristinaJ413)

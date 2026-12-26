@@ -1,0 +1,36 @@
+---
+title: "Why Quantum Safe"
+---
+
+## The problem
+
+Most of today's public-key cryptography (RSA, elliptic-curve crypto) relies on math problems that are hard for classical computers. A large, fault-tolerant quantum computer running Shor's algorithm could solve those problems efficiently, which would break the encryption and digital signatures that protect things like TLS connections, VPNs, code signing, and stored data.
+
+## Harvest now, decrypt later
+
+An attacker doesn't need a quantum computer today to cause damage. They can collect encrypted data now and hold onto it until they can decrypt it. Anything that needs to stay confidential for years (financial records, health data, IP, government data) is already exposed to this risk.
+
+## The new standards
+
+In August 2024, NIST released the first finalized post-quantum cryptography standards:
+
+| Standard | Algorithm | Used for | Based on |
+|---|---|---|---|
+| FIPS 203 | ML-KEM | Key establishment (encryption) | CRYSTALS-Kyber |
+| FIPS 204 | ML-DSA | Digital signatures | CRYSTALS-Dilithium |
+| FIPS 205 | SLH-DSA | Digital signatures (hash-based backup) | SPHINCS+ |
+
+IBM researchers helped develop CRYSTALS-Kyber and CRYSTALS-Dilithium.
+
+## What "readiness" means
+
+Getting quantum safe is usually a multi-year journey:
+
+1. **Discover:** find where cryptography is used across apps, infrastructure, and vendors.
+2. **Assess:** rank what's most at risk based on data sensitivity and how long it needs to stay secret.
+3. **Plan:** build a migration roadmap, ideally toward *crypto-agility* (being able to swap algorithms without rebuilding systems).
+4. **Remediate:** move high-priority systems to quantum-safe algorithms.
+
+::: {.callout-note title="Where QSRL fits"}
+QSRL covers the first two stages. It teaches the **Discover** step with a sample crypto inventory, and the readiness check and report help a team **Assess** where to start. It also drafts a sample migration plan, but real planning and remediation go well beyond this lab.
+:::

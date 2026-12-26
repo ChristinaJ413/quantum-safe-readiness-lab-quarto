@@ -1,0 +1,47 @@
+---
+title: "Get Started"
+---
+
+## Prerequisites
+
+- Python 3 (the scanner uses only the standard library; PyYAML is optional)
+- Node.js and npm
+- Git
+- A browser (the app runs locally, with no login)
+
+## Run it locally
+
+```bash
+git clone https://github.com/ChristinaJ413/quantum-safe-readiness-lab.git
+cd quantum-safe-readiness-lab
+
+# Run the scanner (from the repo root)
+python3 scanner/crypto_scan.py     # scan sample-repo/acme-payments, write cbom.json and findings.csv
+python3 scanner/verify_scan.py     # check every planted finding was detected
+python3 scanner/make_plan.py       # build the 4-phase migration plan and copy CBOM and plan into app/src/data/
+
+# Run the app
+cd app
+npm install
+npm run dev                        # http://127.0.0.1:3000
+npm test                           # optional: unit tests
+npm run build                      # optional: production build
+```
+
+Scanner output goes to `scanner/output/`. To scan another folder, pass it as an argument to `crypto_scan.py`.
+
+## Using it
+
+1. Start the app with `npm run dev` and open http://127.0.0.1:3000. Go through the five stops: Learn, Industries, Readiness Check, Crypto Inventory and Your Next Step.
+2. For a hands-on session, follow `lab-guide/LAB_GUIDE.md` (30 to 45 minutes).
+
+## Troubleshooting
+
+| Issue | Fix |
+|---|---|
+| `python3: command not found` | Install Python 3, or try `python scanner/crypto_scan.py`. |
+| `ModuleNotFoundError: yaml` | No action needed. The scanner has a built-in fallback rule reader. |
+| `npm install` fails | The lab was tested with Node 24. Check `node --version` and your npm registry or proxy settings. |
+| App does not open on port 3000 | Read the URL printed in the terminal. Vite may choose the next free port. |
+| App shows old numbers after a scan | Confirm `make_plan.py` printed `Copied CBOM to`, then refresh the page. Restart `npm run dev` if needed. |
+| `verify_scan.py` reports VERIFICATION FAILED | Run `git restore sample-repo scanner/rules.yaml`, then scan and verify again. |

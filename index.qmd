@@ -1,0 +1,40 @@
+---
+title: "Quantum Safe Readiness Lab"
+subtitle: "A hands-on lab that helps teams understand their quantum risk and start planning their move to post-quantum cryptography"
+toc: false
+---
+
+## What it is
+
+The **Quantum Safe Readiness Lab (QSRL)** is an interactive learning tool. It walks a team through *why* quantum computers put today's encryption at risk, *where* that risk shows up in their own environment, and *what* a realistic path to quantum-safe cryptography looks like.
+
+::: {.callout-note title="About this project"}
+I built this lab during my Customer Success Engineering co-op at IBM (Fall 2026). This is my portfolio version. It is not an official IBM product, and it contains no client data.
+:::
+
+::: {.callout-tip title="In one line"}
+Learn what quantum breaks, see a prioritized cryptography inventory scanned from a sample payments app, answer an 11-question readiness check, and leave with a printable readiness report and a first step to take.
+:::
+
+## Why it matters
+
+- Data encrypted today can be stolen now and decrypted later, once a large enough quantum computer exists ("harvest now, decrypt later").
+- NIST published the first post-quantum cryptography standards in 2024, so organizations now have concrete algorithms to migrate to.
+- Migration takes years, so the teams that start inventorying their cryptography now are in the best spot.
+
+More detail on the [Why Quantum Safe](background.qmd) page.
+
+## Who it's for
+
+| Audience | What they get |
+|---|---|
+| Business and security leaders | A clear picture of their quantum risk and first steps |
+| Technical teams | A Python scanner with 14 detection rules that writes a CycloneDX 1.6 Cryptography Bill of Materials (CBOM), a findings CSV and a 4-phase migration plan, plus a hands-on lab guide to fix a finding and prove it with a re-scan |
+
+## Quick links
+
+- [Architecture](architecture.qmd): how the pieces fit together
+- [Demo walkthrough](demo.qmd): what you see at each stop
+- [How it was built](how-it-was-built.qmd): my approach from scoping to finished demo
+- [Get started](get-started.qmd): run it yourself
+- [Source code](https://github.com/ChristinaJ413/quantum-safe-readiness-lab)

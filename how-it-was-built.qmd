@@ -1,0 +1,52 @@
+---
+title: "How It Was Built"
+---
+
+I took this lab from idea to working demo in about a week, near the end of my IBM co-op in December 2026.
+
+## 1. Scoping the problem
+
+On December 2, 2026, the NSA published an advisory pushing national security systems to speed up their move to post-quantum cryptography. The topic was suddenly in the news, but most explanations were either very technical or very vague. I wanted something a mixed group could walk through together.
+
+Before building, I pinned down three things:
+
+- **Who it's for:** a mix of security leaders, architects, developers, and data and risk teams
+- **What they walk away with:** an understanding of their quantum risk, a readiness score, and prioritized next steps
+- **What to leave out:** deep cryptography math. The goal is a clear conversation, not a lecture
+
+## 2. Designing the experience
+
+I designed the lab as a **5-stop guided flow** that goes from "what is this" to "what do we do next":
+
+1. **Learn:** what breaks, harvest now / decrypt later, and the standards timeline
+2. **Industries:** 8 industries, each with long-lived data risks and where cryptography lives
+3. **Readiness Check:** 11 questions scored across visibility, ownership, agility and roadmap
+4. **Crypto Inventory:** a code scan showing exactly where vulnerable cryptography lives, plus a 4-phase migration plan
+5. **Your Next Step:** a printable report with recommended actions
+
+Key design decisions:
+
+- **No backend, no login.** The web app just reads the scanner's JSON output, so it runs anywhere and never sends data out.
+- **Industry-standard output.** The scanner writes a cryptography bill of materials in the CycloneDX style instead of a one-off format.
+- **Grounded in public guidance.** The assessment and migration plan map to public NIST and NSA guidance.
+
+## 3. Building it
+
+I broke the build into two parts and small, testable steps:
+
+- **Python scanner:** 14 detection rules defined in YAML. It scans a codebase, inventories the cryptography, ranks it by quantum risk, and outputs a CBOM, a findings CSV and a migration plan
+- **React web app:** the 5-stop guided experience on top of the scanner output
+
+I used AI-assisted development tools, including IBM Bob, to speed up the implementation, which let me spend more time on the content and the experience.
+
+## 4. Testing and iterating
+
+- To test the scanner, I built a fake company, **Acme Payments**, with 12 planted cryptographic use cases. The scanner found **all 12 with zero false positives**.
+- The scoring logic has its own unit tests.
+- After early walkthroughs, I reworked the demo to follow one scenario, Acme Payments, instead of going page by page.
+
+## Lessons learned
+
+- **A specific scenario lands better than a feature walkthrough.** The "why you care" has to come first.
+- **Scope tightly.** A clear audience and a short list of outcomes kept the build fast.
+- **Test against known answers.** Finding 12 out of 12 planted cases builds trust in a tool much faster than describing it.

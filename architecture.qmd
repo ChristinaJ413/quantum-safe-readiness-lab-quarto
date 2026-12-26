@@ -1,0 +1,39 @@
+---
+title: "Architecture"
+---
+
+## Overview
+
+QSRL has no backend, no login and no real company data. A Python scanner analyzes a deliberately vulnerable sample app and writes JSON files. A React web app reads those JSON files and walks the user through five stops.
+
+```{mermaid}
+flowchart LR
+    subgraph scanner["Python scanner"]
+        direction TB
+        A[Sample app] --> B[Crypto scanner] --> C[CBOM and findings] --> D[Plan builder]
+    end
+    subgraph webapp["React web app"]
+        direction TB
+        E[(JSON data files)] --> F[Five lab pages] --> G[Scoring logic] --> H[Readiness report]
+    end
+    U[User]
+    scanner -- "JSON output" --> webapp
+    U --> webapp
+```
+
+## Components
+
+| Component | What it does | Tech |
+|---|---|---|
+| Front end | Five pages: Learn, Industries, Readiness Check, Crypto Inventory and Report. Plain-language first, with technical detail behind a toggle. | React 18, Vite, React Router, Carbon Design System (`@carbon/react`, `@carbon/charts-react`) |
+| Lab / assessment logic | Holds the selected industry and readiness answers, scores 11 questions into four dimensions (Visibility, Ownership, Agility, Roadmap), then derives a readiness score, maturity level, urgency and top actions | `LabContext` (sessionStorage), `lib/scoring.js`, Vitest unit tests |
+| Content & data | All page content lives in JSON: timeline, industries, questions, actions, glossary, plus the generated CBOM and migration plan | JSON files in `app/src/data/` |
+| Scanner | The "Crypto scanner" (`crypto_scan.py`) scans a code folder line by line against 14 detection rules in `rules.yaml`. It scores each finding by risk, data lifetime and business impact. `verify_scan.py` checks that every planted item was found. The "Plan builder" (`make_plan.py`) builds the 4-phase migration plan | Python 3 standard library (PyYAML optional), `rules.yaml` |
+| Sample app | The "Sample app" is `acme-payments`, a fake payments app with 12 planted cryptography uses, some quantum-safe and some vulnerable. It is not for production | Python and Node.js source files, Nginx config |
+| Results / report | The "Readiness report" has a readiness snapshot, radar chart, top 3 recommended actions and a section for planning a first step | Carbon Charts radar chart, browser print to PDF |
+
+## Data flow
+
+1. The scanner runs against `sample-repo/acme-payments` and writes `cbom.json` and `findings.csv` ("CBOM and findings"). `verify_scan.py` checks that every planted item was found, and `make_plan.py` builds `migration-plan.json` and copies the CBOM and plan into `app/src/data/` ("JSON data files").
+2. The user moves through the five lab pages. Their industry choice and readiness answers are kept only in the browser tab (sessionStorage), and `scoring.js` ("Scoring logic") turns the answers into dimension scores, a readiness score, a maturity level and an urgency level. The Crypto Inventory page shows the CBOM findings and the migration plan.
+3. The user gets a readiness snapshot with a radar chart and their top 3 recommended actions, which they can print or save as a PDF.

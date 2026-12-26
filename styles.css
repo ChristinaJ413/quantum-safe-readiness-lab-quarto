@@ -1,0 +1,6 @@
+/* IBM-ish blue accents */
+:root { --ibm-blue: #0f62fe; }
+.navbar { border-bottom: 3px solid var(--ibm-blue); }
+a { color: var(--ibm-blue); }
+.hero { padding: 1.5rem 0 0.5rem 0; }
+.hero h1 { font-weight: 700; }

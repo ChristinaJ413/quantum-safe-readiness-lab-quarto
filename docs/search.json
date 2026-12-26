@@ -1,0 +1,247 @@
+[
+  {
+    "objectID": "get-started.html",
+    "href": "get-started.html",
+    "title": "Get Started",
+    "section": "",
+    "text": "Python 3 (the scanner uses only the standard library; PyYAML is optional)\nNode.js and npm\nGit\nA browser (the app runs locally, with no login)"
+  },
+  {
+    "objectID": "get-started.html#prerequisites",
+    "href": "get-started.html#prerequisites",
+    "title": "Get Started",
+    "section": "",
+    "text": "Python 3 (the scanner uses only the standard library; PyYAML is optional)\nNode.js and npm\nGit\nA browser (the app runs locally, with no login)"
+  },
+  {
+    "objectID": "get-started.html#run-it-locally",
+    "href": "get-started.html#run-it-locally",
+    "title": "Get Started",
+    "section": "Run it locally",
+    "text": "Run it locally\ngit clone https://github.com/ChristinaJ413/quantum-safe-readiness-lab.git\ncd quantum-safe-readiness-lab\n\n# Run the scanner (from the repo root)\npython3 scanner/crypto_scan.py     # scan sample-repo/acme-payments, write cbom.json and findings.csv\npython3 scanner/verify_scan.py     # check every planted finding was detected\npython3 scanner/make_plan.py       # build the 4-phase migration plan and copy CBOM and plan into app/src/data/\n\n# Run the app\ncd app\nnpm install\nnpm run dev                        # http://127.0.0.1:3000\nnpm test                           # optional: unit tests\nnpm run build                      # optional: production build\nScanner output goes to scanner/output/. To scan another folder, pass it as an argument to crypto_scan.py."
+  },
+  {
+    "objectID": "get-started.html#using-it",
+    "href": "get-started.html#using-it",
+    "title": "Get Started",
+    "section": "Using it",
+    "text": "Using it\n\nStart the app with npm run dev and open http://127.0.0.1:3000. Go through the five stops: Learn, Industries, Readiness Check, Crypto Inventory and Your Next Step.\nFor a hands-on session, follow lab-guide/LAB_GUIDE.md (30 to 45 minutes)."
+  },
+  {
+    "objectID": "get-started.html#troubleshooting",
+    "href": "get-started.html#troubleshooting",
+    "title": "Get Started",
+    "section": "Troubleshooting",
+    "text": "Troubleshooting\n\n\n\n\n\n\n\nIssue\nFix\n\n\n\n\npython3: command not found\nInstall Python 3, or try python scanner/crypto_scan.py.\n\n\nModuleNotFoundError: yaml\nNo action needed. The scanner has a built-in fallback rule reader.\n\n\nnpm install fails\nThe lab was tested with Node 24. Check node --version and your npm registry or proxy settings.\n\n\nApp does not open on port 3000\nRead the URL printed in the terminal. Vite may choose the next free port.\n\n\nApp shows old numbers after a scan\nConfirm make_plan.py printed Copied CBOM to, then refresh the page. Restart npm run dev if needed.\n\n\nverify_scan.py reports VERIFICATION FAILED\nRun git restore sample-repo scanner/rules.yaml, then scan and verify again."
+  },
+  {
+    "objectID": "index.html",
+    "href": "index.html",
+    "title": "Quantum Safe Readiness Lab",
+    "section": "",
+    "text": "The Quantum Safe Readiness Lab (QSRL) is an interactive learning tool. It walks a team through why quantum computers put today’s encryption at risk, where that risk shows up in their own environment, and what a realistic path to quantum-safe cryptography looks like.\n\n\n\n\n\n\nNoteAbout this project\n\n\n\nI built this lab during my Customer Success Engineering co-op at IBM (Fall 2026). This is my portfolio version. It is not an official IBM product, and it contains no client data.\n\n\n\n\n\n\n\n\nTipIn one line\n\n\n\nLearn what quantum breaks, see a prioritized cryptography inventory scanned from a sample payments app, answer an 11-question readiness check, and leave with a printable readiness report and a first step to take."
+  },
+  {
+    "objectID": "index.html#what-it-is",
+    "href": "index.html#what-it-is",
+    "title": "Quantum Safe Readiness Lab",
+    "section": "",
+    "text": "The Quantum Safe Readiness Lab (QSRL) is an interactive learning tool. It walks a team through why quantum computers put today’s encryption at risk, where that risk shows up in their own environment, and what a realistic path to quantum-safe cryptography looks like.\n\n\n\n\n\n\nNoteAbout this project\n\n\n\nI built this lab during my Customer Success Engineering co-op at IBM (Fall 2026). This is my portfolio version. It is not an official IBM product, and it contains no client data.\n\n\n\n\n\n\n\n\nTipIn one line\n\n\n\nLearn what quantum breaks, see a prioritized cryptography inventory scanned from a sample payments app, answer an 11-question readiness check, and leave with a printable readiness report and a first step to take."
+  },
+  {
+    "objectID": "index.html#why-it-matters",
+    "href": "index.html#why-it-matters",
+    "title": "Quantum Safe Readiness Lab",
+    "section": "Why it matters",
+    "text": "Why it matters\n\nData encrypted today can be stolen now and decrypted later, once a large enough quantum computer exists (“harvest now, decrypt later”).\nNIST published the first post-quantum cryptography standards in 2024, so organizations now have concrete algorithms to migrate to.\nMigration takes years, so the teams that start inventorying their cryptography now are in the best spot.\n\nMore detail on the Why Quantum Safe page."
+  },
+  {
+    "objectID": "index.html#who-its-for",
+    "href": "index.html#who-its-for",
+    "title": "Quantum Safe Readiness Lab",
+    "section": "Who it’s for",
+    "text": "Who it’s for\n\n\n\n\n\n\n\nAudience\nWhat they get\n\n\n\n\nBusiness and security leaders\nA clear picture of their quantum risk and first steps\n\n\nTechnical teams\nA Python scanner with 14 detection rules that writes a CycloneDX 1.6 Cryptography Bill of Materials (CBOM), a findings CSV and a 4-phase migration plan, plus a hands-on lab guide to fix a finding and prove it with a re-scan"
+  },
+  {
+    "objectID": "index.html#quick-links",
+    "href": "index.html#quick-links",
+    "title": "Quantum Safe Readiness Lab",
+    "section": "Quick links",
+    "text": "Quick links\n\nArchitecture: how the pieces fit together\nDemo walkthrough: what you see at each stop\nHow it was built: my approach from scoping to finished demo\nGet started: run it yourself\nSource code"
+  },
+  {
+    "objectID": "about.html",
+    "href": "about.html",
+    "title": "About & Next Steps",
+    "section": "",
+    "text": "I built the Quantum Safe Readiness Lab during my Customer Success Engineering co-op at IBM (Fall 2026). This is my portfolio version. It is not an official IBM product, and it contains no client data: the sample app is a made-up company, Acme Payments, and the industry stories are hypothetical."
+  },
+  {
+    "objectID": "about.html#about",
+    "href": "about.html#about",
+    "title": "About & Next Steps",
+    "section": "",
+    "text": "I built the Quantum Safe Readiness Lab during my Customer Success Engineering co-op at IBM (Fall 2026). This is my portfolio version. It is not an official IBM product, and it contains no client data: the sample app is a made-up company, Acme Payments, and the industry stories are hypothetical."
+  },
+  {
+    "objectID": "about.html#next-steps-ideas",
+    "href": "about.html#next-steps-ideas",
+    "title": "About & Next Steps",
+    "section": "Next steps / ideas",
+    "text": "Next steps / ideas\n\nExpand the scanner. Add more detection rules and languages beyond the current 14 rules.\nScan real code. Try the scanner on open-source projects to see how it does outside the Acme Payments sample.\nTrack progress over time. Compare two scans to show what a team has fixed."
+  },
+  {
+    "objectID": "about.html#contact",
+    "href": "about.html#contact",
+    "title": "About & Next Steps",
+    "section": "Contact",
+    "text": "Contact\nChristina Joseph · GitHub"
+  },
+  {
+    "objectID": "background.html",
+    "href": "background.html",
+    "title": "Why Quantum Safe",
+    "section": "",
+    "text": "Most of today’s public-key cryptography (RSA, elliptic-curve crypto) relies on math problems that are hard for classical computers. A large, fault-tolerant quantum computer running Shor’s algorithm could solve those problems efficiently, which would break the encryption and digital signatures that protect things like TLS connections, VPNs, code signing, and stored data."
+  },
+  {
+    "objectID": "background.html#the-problem",
+    "href": "background.html#the-problem",
+    "title": "Why Quantum Safe",
+    "section": "",
+    "text": "Most of today’s public-key cryptography (RSA, elliptic-curve crypto) relies on math problems that are hard for classical computers. A large, fault-tolerant quantum computer running Shor’s algorithm could solve those problems efficiently, which would break the encryption and digital signatures that protect things like TLS connections, VPNs, code signing, and stored data."
+  },
+  {
+    "objectID": "background.html#harvest-now-decrypt-later",
+    "href": "background.html#harvest-now-decrypt-later",
+    "title": "Why Quantum Safe",
+    "section": "Harvest now, decrypt later",
+    "text": "Harvest now, decrypt later\nAn attacker doesn’t need a quantum computer today to cause damage. They can collect encrypted data now and hold onto it until they can decrypt it. Anything that needs to stay confidential for years (financial records, health data, IP, government data) is already exposed to this risk."
+  },
+  {
+    "objectID": "background.html#the-new-standards",
+    "href": "background.html#the-new-standards",
+    "title": "Why Quantum Safe",
+    "section": "The new standards",
+    "text": "The new standards\nIn August 2024, NIST released the first finalized post-quantum cryptography standards:\n\n\n\n\n\n\n\n\n\nStandard\nAlgorithm\nUsed for\nBased on\n\n\n\n\nFIPS 203\nML-KEM\nKey establishment (encryption)\nCRYSTALS-Kyber\n\n\nFIPS 204\nML-DSA\nDigital signatures\nCRYSTALS-Dilithium\n\n\nFIPS 205\nSLH-DSA\nDigital signatures (hash-based backup)\nSPHINCS+\n\n\n\nIBM researchers helped develop CRYSTALS-Kyber and CRYSTALS-Dilithium."
+  },
+  {
+    "objectID": "background.html#what-readiness-means",
+    "href": "background.html#what-readiness-means",
+    "title": "Why Quantum Safe",
+    "section": "What “readiness” means",
+    "text": "What “readiness” means\nGetting quantum safe is usually a multi-year journey:\n\nDiscover: find where cryptography is used across apps, infrastructure, and vendors.\nAssess: rank what’s most at risk based on data sensitivity and how long it needs to stay secret.\nPlan: build a migration roadmap, ideally toward crypto-agility (being able to swap algorithms without rebuilding systems).\nRemediate: move high-priority systems to quantum-safe algorithms.\n\n\n\n\n\n\n\nNoteWhere QSRL fits\n\n\n\nQSRL covers the first two stages. It teaches the Discover step with a sample crypto inventory, and the readiness check and report help a team Assess where to start. It also drafts a sample migration plan, but real planning and remediation go well beyond this lab."
+  },
+  {
+    "objectID": "architecture.html",
+    "href": "architecture.html",
+    "title": "Architecture",
+    "section": "",
+    "text": "QSRL has no backend, no login and no real company data. A Python scanner analyzes a deliberately vulnerable sample app and writes JSON files. A React web app reads those JSON files and walks the user through five stops.\n\n\n\n\n\n\nflowchart LR\n    subgraph scanner[\"Python scanner\"]\n        direction TB\n        A[Sample app] --&gt; B[Crypto scanner] --&gt; C[CBOM and findings] --&gt; D[Plan builder]\n    end\n    subgraph webapp[\"React web app\"]\n        direction TB\n        E[(JSON data files)] --&gt; F[Five lab pages] --&gt; G[Scoring logic] --&gt; H[Readiness report]\n    end\n    U[User]\n    scanner -- \"JSON output\" --&gt; webapp\n    U --&gt; webapp"
+  },
+  {
+    "objectID": "architecture.html#overview",
+    "href": "architecture.html#overview",
+    "title": "Architecture",
+    "section": "",
+    "text": "QSRL has no backend, no login and no real company data. A Python scanner analyzes a deliberately vulnerable sample app and writes JSON files. A React web app reads those JSON files and walks the user through five stops.\n\n\n\n\n\n\nflowchart LR\n    subgraph scanner[\"Python scanner\"]\n        direction TB\n        A[Sample app] --&gt; B[Crypto scanner] --&gt; C[CBOM and findings] --&gt; D[Plan builder]\n    end\n    subgraph webapp[\"React web app\"]\n        direction TB\n        E[(JSON data files)] --&gt; F[Five lab pages] --&gt; G[Scoring logic] --&gt; H[Readiness report]\n    end\n    U[User]\n    scanner -- \"JSON output\" --&gt; webapp\n    U --&gt; webapp"
+  },
+  {
+    "objectID": "architecture.html#components",
+    "href": "architecture.html#components",
+    "title": "Architecture",
+    "section": "Components",
+    "text": "Components\n\n\n\n\n\n\n\n\nComponent\nWhat it does\nTech\n\n\n\n\nFront end\nFive pages: Learn, Industries, Readiness Check, Crypto Inventory and Report. Plain-language first, with technical detail behind a toggle.\nReact 18, Vite, React Router, Carbon Design System (@carbon/react, @carbon/charts-react)\n\n\nLab / assessment logic\nHolds the selected industry and readiness answers, scores 11 questions into four dimensions (Visibility, Ownership, Agility, Roadmap), then derives a readiness score, maturity level, urgency and top actions\nLabContext (sessionStorage), lib/scoring.js, Vitest unit tests\n\n\nContent & data\nAll page content lives in JSON: timeline, industries, questions, actions, glossary, plus the generated CBOM and migration plan\nJSON files in app/src/data/\n\n\nScanner\nThe “Crypto scanner” (crypto_scan.py) scans a code folder line by line against 14 detection rules in rules.yaml. It scores each finding by risk, data lifetime and business impact. verify_scan.py checks that every planted item was found. The “Plan builder” (make_plan.py) builds the 4-phase migration plan\nPython 3 standard library (PyYAML optional), rules.yaml\n\n\nSample app\nThe “Sample app” is acme-payments, a fake payments app with 12 planted cryptography uses, some quantum-safe and some vulnerable. It is not for production\nPython and Node.js source files, Nginx config\n\n\nResults / report\nThe “Readiness report” has a readiness snapshot, radar chart, top 3 recommended actions and a section for planning a first step\nCarbon Charts radar chart, browser print to PDF"
+  },
+  {
+    "objectID": "architecture.html#data-flow",
+    "href": "architecture.html#data-flow",
+    "title": "Architecture",
+    "section": "Data flow",
+    "text": "Data flow\n\nThe scanner runs against sample-repo/acme-payments and writes cbom.json and findings.csv (“CBOM and findings”). verify_scan.py checks that every planted item was found, and make_plan.py builds migration-plan.json and copies the CBOM and plan into app/src/data/ (“JSON data files”).\nThe user moves through the five lab pages. Their industry choice and readiness answers are kept only in the browser tab (sessionStorage), and scoring.js (“Scoring logic”) turns the answers into dimension scores, a readiness score, a maturity level and an urgency level. The Crypto Inventory page shows the CBOM findings and the migration plan.\nThe user gets a readiness snapshot with a radar chart and their top 3 recommended actions, which they can print or save as a PDF."
+  },
+  {
+    "objectID": "demo.html",
+    "href": "demo.html",
+    "title": "Demo Walkthrough",
+    "section": "",
+    "text": "This page shows what you see in the lab, stop by stop."
+  },
+  {
+    "objectID": "demo.html#stop-1-learn",
+    "href": "demo.html#stop-1-learn",
+    "title": "Demo Walkthrough",
+    "section": "Stop 1: Learn",
+    "text": "Stop 1: Learn\n\n\n\nThe Learn page\n\n\nThe lab opens with three cards: What Breaks, What’s Still Fine and Why Now. Below them is a “harvest now, decrypt later” strip and a timeline of public guidance. A Show me the technical version toggle reveals the deeper detail, such as Shor’s and Grover’s algorithms and the NIST standards."
+  },
+  {
+    "objectID": "demo.html#stop-2-industries",
+    "href": "demo.html#stop-2-industries",
+    "title": "Demo Walkthrough",
+    "section": "Stop 2: Industries",
+    "text": "Stop 2: Industries\n\n\n\nThe Industries page\n\n\nYou pick the industry closest to yours and see which data lives a long time, where the cryptography hides, and which regulations apply. The industry stories are hypothetical examples."
+  },
+  {
+    "objectID": "demo.html#stop-3-readiness-check",
+    "href": "demo.html#stop-3-readiness-check",
+    "title": "Demo Walkthrough",
+    "section": "Stop 3: Readiness Check",
+    "text": "Stop 3: Readiness Check\n\n\n\nReadiness Check results\n\n\nYou answer 11 questions, one at a time, across four dimensions: Visibility, Ownership, Agility and Roadmap. Question 10 has a text box for where you could start small. The scorecard then shows a score for each dimension, an overall readiness score, a maturity level (Unaware, Aware, Preparing or Agile) and an urgency level. Urgency depends on how long your data must stay secret (Question 3) and the industry you picked."
+  },
+  {
+    "objectID": "demo.html#stop-4-crypto-inventory",
+    "href": "demo.html#stop-4-crypto-inventory",
+    "title": "Demo Walkthrough",
+    "section": "Stop 4: Crypto Inventory",
+    "text": "Stop 4: Crypto Inventory\n\n\n\nThe Crypto Inventory page\n\n\nThis page shows what a Cryptography Bill of Materials (CBOM) looks like. It lists the 14 findings from the sample payments app, with risk tiles, filters and expandable rows that show the reason, the replacement and the matched line of code. Below the table is a 4-phase migration plan."
+  },
+  {
+    "objectID": "demo.html#stop-5-your-next-step",
+    "href": "demo.html#stop-5-your-next-step",
+    "title": "Demo Walkthrough",
+    "section": "Stop 5: Your Next Step",
+    "text": "Stop 5: Your Next Step\n\n\n\nThe readiness report\n\n\nThe last page is a one-page report with your scores, a radar chart, your top 3 recommended actions and a Plan Your First Step section. You can save it with the Download as PDF / Print button.\n\n\n\n\n\n\nNote\n\n\n\nThe scanner is a small teaching tool with 14 rules. It shows how a cryptography inventory works, and it isn’t a replacement for an enterprise scanner."
+  },
+  {
+    "objectID": "how-it-was-built.html",
+    "href": "how-it-was-built.html",
+    "title": "How It Was Built",
+    "section": "",
+    "text": "I took this lab from idea to working demo in about a week, near the end of my IBM co-op in December 2026."
+  },
+  {
+    "objectID": "how-it-was-built.html#scoping-the-problem",
+    "href": "how-it-was-built.html#scoping-the-problem",
+    "title": "How It Was Built",
+    "section": "1. Scoping the problem",
+    "text": "1. Scoping the problem\nOn December 2, 2026, the NSA published an advisory pushing national security systems to speed up their move to post-quantum cryptography. The topic was suddenly in the news, but most explanations were either very technical or very vague. I wanted something a mixed group could walk through together.\nBefore building, I pinned down three things:\n\nWho it’s for: a mix of security leaders, architects, developers, and data and risk teams\nWhat they walk away with: an understanding of their quantum risk, a readiness score, and prioritized next steps\nWhat to leave out: deep cryptography math. The goal is a clear conversation, not a lecture"
+  },
+  {
+    "objectID": "how-it-was-built.html#designing-the-experience",
+    "href": "how-it-was-built.html#designing-the-experience",
+    "title": "How It Was Built",
+    "section": "2. Designing the experience",
+    "text": "2. Designing the experience\nI designed the lab as a 5-stop guided flow that goes from “what is this” to “what do we do next”:\n\nLearn: what breaks, harvest now / decrypt later, and the standards timeline\nIndustries: 8 industries, each with long-lived data risks and where cryptography lives\nReadiness Check: 11 questions scored across visibility, ownership, agility and roadmap\nCrypto Inventory: a code scan showing exactly where vulnerable cryptography lives, plus a 4-phase migration plan\nYour Next Step: a printable report with recommended actions\n\nKey design decisions:\n\nNo backend, no login. The web app just reads the scanner’s JSON output, so it runs anywhere and never sends data out.\nIndustry-standard output. The scanner writes a cryptography bill of materials in the CycloneDX style instead of a one-off format.\nGrounded in public guidance. The assessment and migration plan map to public NIST and NSA guidance."
+  },
+  {
+    "objectID": "how-it-was-built.html#building-it",
+    "href": "how-it-was-built.html#building-it",
+    "title": "How It Was Built",
+    "section": "3. Building it",
+    "text": "3. Building it\nI broke the build into two parts and small, testable steps:\n\nPython scanner: 14 detection rules defined in YAML. It scans a codebase, inventories the cryptography, ranks it by quantum risk, and outputs a CBOM, a findings CSV and a migration plan\nReact web app: the 5-stop guided experience on top of the scanner output\n\nI used AI-assisted development tools, including IBM Bob, to speed up the implementation, which let me spend more time on the content and the experience."
+  },
+  {
+    "objectID": "how-it-was-built.html#testing-and-iterating",
+    "href": "how-it-was-built.html#testing-and-iterating",
+    "title": "How It Was Built",
+    "section": "4. Testing and iterating",
+    "text": "4. Testing and iterating\n\nTo test the scanner, I built a fake company, Acme Payments, with 12 planted cryptographic use cases. The scanner found all 12 with zero false positives.\nThe scoring logic has its own unit tests.\nAfter early walkthroughs, I reworked the demo to follow one scenario, Acme Payments, instead of going page by page."
+  },
+  {
+    "objectID": "how-it-was-built.html#lessons-learned",
+    "href": "how-it-was-built.html#lessons-learned",
+    "title": "How It Was Built",
+    "section": "Lessons learned",
+    "text": "Lessons learned\n\nA specific scenario lands better than a feature walkthrough. The “why you care” has to come first.\nScope tightly. A clear audience and a short list of outcomes kept the build fast.\nTest against known answers. Finding 12 out of 12 planted cases builds trust in a tool much faster than describing it."
+  }
+]

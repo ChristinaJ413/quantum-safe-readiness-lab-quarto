@@ -1,0 +1,42 @@
+project:
+  type: website
+  output-dir: docs        # GitHub Pages serves from the /docs folder on main
+
+website:
+  title: "Quantum Safe Readiness Lab"
+  page-navigation: true
+  search: true
+  navbar:
+    left:
+      - href: index.qmd
+        text: Home
+      - href: background.qmd
+        text: Why Quantum Safe
+      - href: architecture.qmd
+        text: Architecture
+      - href: demo.qmd
+        text: Demo Walkthrough
+      - href: how-it-was-built.qmd
+        text: How It Was Built
+      - href: get-started.qmd
+        text: Get Started
+      - href: about.qmd
+        text: About & Next Steps
+    right:
+      - icon: github
+        href: https://github.com/ChristinaJ413/quantum-safe-readiness-lab
+        aria-label: Project repo
+  page-footer:
+    center: "Quantum Safe Readiness Lab · Christina Joseph · Built during my IBM co-op, Fall 2026 · Portfolio version, not an official IBM product"
+
+format:
+  html:
+    theme:
+      light: cosmo
+      dark: darkly
+    css: styles.css
+    toc: true
+    toc-title: On this page
+    code-copy: true
+    mermaid:
+      theme: neutral
